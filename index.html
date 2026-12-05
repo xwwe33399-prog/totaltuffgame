@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101619" />
+    <title>TOTALBURST TUFF GAME</title>
+    <link rel="icon" type="image/png" href="./assets/player.png" />
+    <link rel="stylesheet" href="./src/style.css?v=10" />
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+    </script>
+  </head>
+  <body>
+    <main id="game" aria-label="TOTALBURST TUFF GAME">
+      <div id="view"></div>
+      <div id="hud" aria-hidden="true">
+        <div id="fps">FPS: --</div>
+        <div id="ping" data-state="offline">PING: --</div>
+        <div id="health"><span>HP</span><div class="health-track"><div class="health-fill"></div></div></div>
+        <div id="ammo">AMMO 12/12</div>
+      </div>
+      <section id="leaderboard" aria-label="Leaderboard">
+        <div class="leaderboard-title">LEADERBOARD</div>
+        <div class="leaderboard-head"><span>PLAYER</span><span>K</span><span>D</span></div>
+        <ol id="leaderboard-list"><li class="leaderboard-empty">Waiting for players</li></ol>
+      </section>
+      <section id="start-menu" aria-label="Game menu">
+        <div class="menu-card">
+          <img class="menu-portrait" src="./assets/player.png" alt="" />
+          <div class="menu-copy">
+            <div class="menu-kicker">INDUSTRIAL ZONE</div>
+            <h1>TOTALBURST</h1>
+            <p class="menu-subtitle">TUFF GAME</p>
+            <button id="play-button" type="button">PLAY</button>
+            <label class="username-label" for="username">USERNAME</label>
+            <input id="username" type="text" maxlength="16" autocomplete="nickname" value="Player" />
+            <div id="online-count">Players online: Connecting…</div>
+          </div>
+        </div>
+      </section>
+      <section id="chat" aria-label="Game chat">
+        <div id="chat-log" aria-live="polite"><div class="chat-placeholder">Connect to the lobby to chat.</div></div>
+        <form id="chat-form">
+          <input id="chat-input" type="text" maxlength="120" autocomplete="off" placeholder="Message…" aria-label="Chat message" />
+          <button id="chat-send" type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="./src/main.js?v=10"></script>
+  </body>
+</html>
